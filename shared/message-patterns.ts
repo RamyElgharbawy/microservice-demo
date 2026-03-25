@@ -15,4 +15,7 @@ export const MSG = {
   // Payments
   PAYMENTS_PROCESS: "payments.process",
   PAYMENTS_REFUND: "payments.refund",
+
+  // Notifications
+  NOTIFICATIONS_CREATE: "user.signup.welcome",
 } as const;

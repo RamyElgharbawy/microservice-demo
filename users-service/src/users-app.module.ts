@@ -3,6 +3,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
 import { User } from "./user.entity";
 import { UsersHandler } from "./users.handler";
 import { UsersService } from "./users.service";
+import { NotificationModule } from "notification-service/src/notifications-app.module";
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { UsersService } from "./users.service";
       synchronize: true,
     }),
     TypeOrmModule.forFeature([User]),
+    NotificationModule,
   ],
   controllers: [UsersHandler],
   providers: [UsersService],
