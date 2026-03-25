@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { ClientsModule, Transport } from "@nestjs/microservices";
 import { UsersController } from "./users.controller";
 import { OrdersController } from "./orders.controller";
+import { NotificationHandler } from "notification-service/src/notifications.handler";
 
 const RABBITMQ_URL =
   process.env.RABBITMQ_URL || "amqp://guest:guest@localhost:5672";
@@ -27,8 +28,17 @@ const RABBITMQ_URL =
           queueOptions: { durable: true },
         },
       },
+      {
+        name: "NOTIFICATION_SERVICE",
+        transport: Transport.RMQ,
+        options: {
+          urls: [RABBITMQ_URL],
+          queue: "notifications_queue",
+          queueOptions: { durable: true },
+        },
+      },
     ]),
   ],
-  controllers: [UsersController, OrdersController],
+  controllers: [UsersController, OrdersController, NotificationHandler],
 })
 export class GatewayModule {}
